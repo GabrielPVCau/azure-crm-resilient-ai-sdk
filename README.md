@@ -156,3 +156,17 @@ azure-crm-resilient-ai-sdk/
 {"timestamp": "2026-12-10T01:30:00.120411+00:00", "level": "WARNING", "logger": "azure_crm_sdk.http", "message": "Retryable HTTP status received", "request_id": "req-429-test", "method": "GET", "endpoint": "/api/v1/leads", "status_code": 429, "latency_ms": 1.42, "attempt": 1, "event": "http_retryable_status"}
 {"timestamp": "2026-12-10T01:30:00.132890+00:00", "level": "INFO", "logger": "azure_crm_sdk.http", "message": "HTTP request completed", "request_id": "req-429-test", "method": "GET", "endpoint": "/api/v1/leads", "status_code": 200, "latency_ms": 0.98, "attempt": 2, "event": "http_response"}
 ```
+
+---
+
+## Configuration
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `MOCK_AZURE` | `true` | Enables deterministic zero-cost Azure OpenAI fallback |
+| `AZURE_OPENAI_ENDPOINT` | `""` | Azure OpenAI resource endpoint URL |
+| `AZURE_OPENAI_API_KEY` | `""` | Azure OpenAI API key (required when `MOCK_AZURE=false`) |
+| `AZURE_OPENAI_DEPLOYMENT` | `gpt-4o-mini` | Azure OpenAI deployment name |
+| `CRM_BASE_URL` | `http://localhost:8001` | Upstream CRM REST API base URL |
+| `CRM_TIMEOUT_SECONDS` | `10.0` | HTTP request timeout in seconds |
+| `CRM_MAX_RETRIES` | `4` | Maximum retry attempts for `429` / `502` / `503` |
