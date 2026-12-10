@@ -34,7 +34,7 @@ jobs:
       - name: Run Ruff linter
         run: ruff check .
 
-      - name: Run Pytest suite
+      - name: Run Pytest suite with coverage
         env:
           MOCK_AZURE: "true"
-        run: python -m pytest -v
+        run: python -m pytest -v --cov=azure_crm_sdk --cov-report=term-missing
